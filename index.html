@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>박하린 포트폴리오</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Cormorant+Garamond:ital,wght@1,600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem("pf-settings")) || {};
+        if (s.theme === "dark") document.documentElement.classList.add("dark");
+        if (s.big) document.documentElement.classList.add("big");
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f8f4ec;
+      --card: #fffdf8;
+      --line: #e3d8c5;
+      --text: #2b2520;
+      --sub: #4f463d;
+      --faint: #857a6c;
+      --gold: #8f6c3e;
+      --shadow: 0 1px 2px rgba(60, 45, 25, .05), 0 12px 32px rgba(60, 45, 25, .08);
+      --shadow-up: 0 2px 4px rgba(60, 45, 25, .06), 0 24px 48px rgba(60, 45, 25, .16);
+      color-scheme: light;
+    }
+    html.dark {
+      --bg: #1c1b19;
+      --card: #262421;
+      --line: #3d3a35;
+      --text: #ffffff;
+      --sub: #ffffff;
+      --faint: #ffffff;
+      --gold: #d9bb8a;
+      --shadow: 0 12px 32px rgba(0, 0, 0, .35);
+      --shadow-up: 0 24px 48px rgba(0, 0, 0, .55);
+      color-scheme: dark;
+    }
+    html { font-size: 17px; }
+    html.big { font-size: 20px; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, "Malgun Gothic", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.75; word-break: keep-all;
+      transition: background .4s, color .4s;
+    }
+
+    /* 위쪽 버튼 */
+    .topbar { max-width: 1160px; margin: 0 auto; padding: 24px 32px 0; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .tool {
+      font: inherit; font-size: .9rem; font-weight: 600;
+      min-height: 44px; padding: 0 18px; border-radius: 999px;
+      border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer;
+    }
+    .tool:hover { border-color: var(--gold); }
+    .tool[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+    .tool.edit-on { background: var(--gold); color: #fff; border-color: var(--gold); }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    /* 머리말 */
+    header { max-width: 780px; margin: 0 auto; padding: 48px 32px 0; text-align: center; }
+    .script { margin: 0; font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: 2.3rem; color: var(--gold); line-height: 1.2; }
+    h1 { margin: 6px 0 0; font-family: "Nanum Myeongjo", serif; font-weight: 800; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.25; letter-spacing: -0.02em; }
+    .line { width: 56px; height: 2px; background: var(--gold); margin: 26px auto 22px; }
+    .intro { margin: 0; color: var(--sub); font-size: 1.08rem; }
+    .intro + .intro { margin-top: 6px; }
+    .intro b { color: var(--text); font-weight: 700; }
+
+    /* 4칸 x 3줄 */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; max-width: 1160px; margin: 0 auto; padding: 44px 32px 90px; }
+    .card {
+      position: relative; aspect-ratio: 16 / 11; border-radius: 20px; overflow: hidden;
+      background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+      color: inherit; text-decoration: none; display: block;
+      transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s, border-color .5s;
+      opacity: 0; animation: fade .9s ease forwards;
+    }
+    @keyframes fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .card .photo { position: absolute; inset: 0; background-size: cover; background-position: center; transition: opacity .6s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+    .card .veil { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(20, 16, 12, .6)); opacity: 0; transition: opacity .5s; }
+    .card .label { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 18px; transition: color .5s; }
+    .card .no { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: 1.05rem; color: var(--gold); }
+    .card h2 { margin: 0; font-family: "Nanum Myeongjo", serif; font-weight: 800; font-size: 1.2rem; line-height: 1.35; }
+    .card .desc { margin: 2px 0 0; font-size: .85rem; color: var(--sub); line-height: 1.5; transition: color .5s; }
+    .card .open { display: inline-block; margin-top: 6px; font-size: .85rem; letter-spacing: .04em; opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .4s; }
+    .card .open::after { content: ""; display: block; height: 1px; width: 0; background: currentColor; transition: width .5s .1s; }
+    a.card:hover, a.card:focus-visible { transform: translateY(-8px); box-shadow: var(--shadow-up); border-color: var(--gold); }
+    a.card:hover .photo, a.card:focus-visible .photo { opacity: 1 !important; transform: scale(1.06); }
+    a.card:hover .veil, a.card:focus-visible .veil { opacity: 1; }
+    a.card:hover .label, a.card:hover .desc, a.card:focus-visible .label, a.card:focus-visible .desc { color: #fff; }
+    a.card:hover .open, a.card:focus-visible .open { opacity: 1; transform: none; }
+    a.card:hover .open::after, a.card:focus-visible .open::after { width: 100%; }
+    @media (hover: none) { .card .open { opacity: 1; transform: none; } }
+
+    .card.empty { display: grid; place-items: center; text-align: center; background: transparent; border: 1px dashed var(--line); box-shadow: none; }
+    .card.empty .no { display: block; font-size: 1.25rem; }
+    .card.empty span.t { font-size: .9rem; color: var(--faint); }
+
+    /* 편집 모드 */
+    body.editing .card { cursor: pointer; }
+    body.editing .card::after {
+      content: "✎ 고치기"; position: absolute; top: 12px; right: 12px; font-size: .8rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; background: var(--gold); color: #fff;
+    }
+    body.editing .card.empty::after { content: "+ 채우기"; }
+    .editbar {
+      display: none; max-width: 1096px; margin: 28px auto 0; padding: 16px 20px; border-radius: 16px;
+      background: var(--card); border: 1px solid var(--gold); align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    body.editing .editbar { display: flex; }
+    .editbar label { display: flex; align-items: center; gap: 10px; font-size: .9rem; font-weight: 600; }
+    .editbar .grow { flex: 1; }
+    .editbar .note { font-size: .85rem; color: var(--faint); width: 100%; margin: 0; }
+    .btn { font: inherit; font-size: .9rem; font-weight: 700; min-height: 42px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; }
+    .btn.main { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .btn.danger { color: #b3261e; }
+    input[type="range"] { accent-color: var(--gold); width: 160px; }
+
+    dialog { border: 1px solid var(--line); border-radius: 20px; padding: 0; width: min(460px, 92vw); background: var(--card); color: var(--text); box-shadow: var(--shadow-up); }
+    dialog::backdrop { background: rgba(20, 16, 12, .45); }
+    .dlg { padding: 24px; display: grid; gap: 14px; }
+    .dlg h3 { margin: 0; font-family: "Nanum Myeongjo", serif; font-size: 1.3rem; }
+    .dlg label { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
+    .dlg input[type="text"], .dlg input[type="url"] { font: inherit; font-size: .95rem; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+    .dlg .preview { aspect-ratio: 16 / 11; border-radius: 14px; border: 1px solid var(--line); background: var(--bg) center / cover no-repeat; display: grid; place-items: center; color: var(--faint); font-size: .85rem; }
+    .dlg .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 12px; font-size: .9rem; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 10; }
+    .toast.show { opacity: 1; }
+
+    footer { text-align: center; padding: 0 0 48px; }
+    footer .script { font-size: 1.4rem; }
+
+    @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; padding: 36px 20px 72px; }
+      header, .topbar { padding-left: 20px; padding-right: 20px; }
+      header { padding-top: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .card { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <button type="button" class="tool" id="bigBtn" aria-pressed="false">글자 크게</button>
+    <button type="button" class="tool" id="themeBtn">어둡게</button>
+    <button type="button" class="tool" id="editBtn" hidden>편집하기</button>
+  </div>
+
+  <header>
+    <p class="script">Portfolio</p>
+    <h1>박하린이 만든 것들</h1>
+    <div class="line"></div>
+    <p class="intro">안녕하세요, <b>풀스택 개발자</b>를 꿈꾸는 박하린이에요.</p>
+    <p class="intro">학원에서 배운 것들로 직접 기획하고, 만들고, 써 보면서 고친 작업들을 모아 두었어요.</p>
+    <p class="intro">칸을 누르면 바로 볼 수 있어요. 하나씩, 천천히 채워 가고 있어요.</p>
+  </header>
+
+  <div class="editbar" id="editbar">
+    <label>사진 투명도 (전체 기본값)
+      <input type="range" id="globalOpacity" min="0" max="100" step="5">
+      <span id="globalOpacityVal"></span>
+    </label>
+    <span class="grow"></span>
+    <button type="button" class="btn" id="resetBtn">수정 취소</button>
+    <button type="button" class="btn main" id="exportBtn">projects.json 내려받기</button>
+    <p class="note">칸을 눌러서 채우거나 고치세요. 고친 내용은 이 브라우저에 임시 저장돼요. 다른 사람에게도 보이게 하려면 <b>projects.json 내려받기</b>를 눌러서 GitHub에 올리면 돼요.</p>
+  </div>
+
+  <main class="grid" id="grid"></main>
+  <footer><p class="script">Harin Park</p></footer>
+
+  <dialog id="dlg">
+    <form class="dlg" method="dialog" id="form">
+      <h3 id="dlgTitle">칸 채우기</h3>
+      <div class="preview" id="pv">사진을 고르면 여기에 보여요</div>
+      <label>사진 <input type="file" id="fPhoto" accept="image/*"></label>
+      <label>이 칸 사진 투명도 <span style="display:flex;gap:10px;align-items:center"><input type="range" id="fOpacity" min="0" max="100" step="5"><span id="fOpacityVal"></span></span></label>
+      <label>제목 <input type="text" id="fTitle" maxlength="40" required></label>
+      <label>한 줄 설명 (안 써도 돼요) <input type="text" id="fDesc" maxlength="60"></label>
+      <label>눌렀을 때 갈 주소 <input type="url" id="fLink" placeholder="https://"></label>
+      <div class="row">
+        <span style="display:flex;gap:8px">
+          <button type="button" class="btn" id="leftBtn" title="앞으로">◀</button>
+          <button type="button" class="btn" id="rightBtn" title="뒤로">▶</button>
+          <button type="button" class="btn danger" id="delBtn">비우기</button>
+        </span>
+        <span style="display:flex;gap:8px">
+          <button type="button" class="btn" id="cancelBtn">닫기</button>
+          <button type="submit" class="btn main">저장</button>
+        </span>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const TOTAL = 12; // 4칸 x 3줄
+    const DRAFT = "pf-draft";
+    const $ = (id) => document.getElementById(id);
+    const root = document.documentElement;
+    let data = { photoOpacity: 35, projects: [] };
+    let editing = false;
+    let current = -1;     // 고치는 칸 번호
+    let pendingPhoto;     // 대화창에서 고른 사진
+
+    const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const safeUrl = (u) => /^(https?:|images\/|data:image\/)/i.test(u || "") ? u : "";
+    function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2600); }
+
+    /* ---------- 그리기 ---------- */
+    function render() {
+      const grid = $("grid");
+      grid.innerHTML = "";
+      for (let i = 0; i < TOTAL; i++) {
+        const p = data.projects[i];
+        const no = "No. " + String(i + 1).padStart(2, "0");
+        let el;
+        if (p && p.title) {
+          el = document.createElement("a");
+          el.className = "card";
+          el.href = safeUrl(p.link) || "#";
+          el.target = "_blank";
+          el.rel = "noopener";
+          const op = (p.opacity ?? data.photoOpacity) / 100;
+          el.innerHTML =
+            (p.photo ? '<div class="photo" style="opacity:' + op + ';background-image:url(\'' + esc(safeUrl(p.photo)) + '\')"></div>' : '') +
+            '<div class="veil"></div>' +
+            '<div class="label"><span class="no">' + no + '</span><h2>' + esc(p.title) + '</h2>' +
+            (p.desc ? '<p class="desc">' + esc(p.desc) + '</p>' : '') +
+            '<span class="open">보러 가기</span></div>';
+        } else {
+          el = document.createElement("div");
+          el.className = "card empty";
+          el.innerHTML = '<div><span class="no">' + no + '</span><span class="t">준비 중이에요</span></div>';
+        }
+        el.style.animationDelay = (i * 0.05) + "s";
+        el.addEventListener("click", (e) => { if (editing) { e.preventDefault(); openEditor(i); } });
+        grid.appendChild(el);
+      }
+      $("globalOpacity").value = data.photoOpacity;
+      $("globalOpacityVal").textContent = data.photoOpacity + "%";
+    }
+
+    /* ---------- 불러오기 ---------- */
+    async function load() {
+      try {
+        const res = await fetch("projects.json?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) data = await res.json();
+      } catch (e) { /* 파일을 못 읽으면 빈 칸으로 */ }
+      data.projects = Array.isArray(data.projects) ? data.projects : [];
+      if (typeof data.photoOpacity !== "number") data.photoOpacity = 35;
+      if (editing) {
+        try {
+          const d = JSON.parse(localStorage.getItem(DRAFT));
+          if (d && Array.isArray(d.projects)) { data = d; toast("아직 GitHub에 안 올린 수정 내용을 불러왔어요."); }
+        } catch (e) {}
+      }
+      render();
+    }
+    function saveDraft() {
+      try { localStorage.setItem(DRAFT, JSON.stringify(data)); }
+      catch (e) { toast("브라우저 저장 공간이 꽉 찼어요. 사진을 조금 줄여 주세요."); }
+    }
+
+    /* ---------- 편집 모드 (?edit 로 들어오면 버튼이 보여요) ---------- */
+    const canEdit = new URLSearchParams(location.search).has("edit");
+    if (canEdit) $("editBtn").hidden = false;
+    $("editBtn").addEventListener("click", () => {
+      editing = !editing;
+      document.body.classList.toggle("editing", editing);
+      $("editBtn").classList.toggle("edit-on", editing);
+      $("editBtn").textContent = editing ? "편집 끝내기" : "편집하기";
+      if (editing) load();
+    });
+
+    $("globalOpacity").addEventListener("input", (e) => {
+      data.photoOpacity = Number(e.target.value);
+      $("globalOpacityVal").textContent = data.photoOpacity + "%";
+      render(); saveDraft();
+    });
+
+    function openEditor(i) {
+      current = i;
+      const p = data.projects[i] || {};
+      pendingPhoto = p.photo || "";
+      $("dlgTitle").textContent = "No. " + String(i + 1).padStart(2, "0") + (p.title ? " 고치기" : " 채우기");
+      $("fTitle").value = p.title || "";
+      $("fDesc").value = p.desc || "";
+      $("fLink").value = p.link || "";
+      $("fPhoto").value = "";
+      const op = p.opacity ?? data.photoOpacity;
+      $("fOpacity").value = op; $("fOpacityVal").textContent = op + "%";
+      showPreview();
+      $("dlg").showModal();
+    }
+    function showPreview() {
+      const pv = $("pv");
+      pv.style.backgroundImage = pendingPhoto ? "url('" + pendingPhoto + "')" : "none";
+      pv.style.opacity = pendingPhoto ? Math.max(0.15, $("fOpacity").value / 100) : 1;
+      pv.textContent = pendingPhoto ? "" : "사진을 고르면 여기에 보여요";
+    }
+    $("fOpacity").addEventListener("input", (e) => { $("fOpacityVal").textContent = e.target.value + "%"; showPreview(); });
+
+    // 사진을 고르면 가로 900px 이하로 줄여서 저장 (파일 하나로 올릴 수 있게)
+    $("fPhoto").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!/^image\//.test(file.type)) { toast("사진 파일만 넣을 수 있어요."); return; }
+      try {
+        const bmp = await createImageBitmap(file);
+        const scale = Math.min(1, 900 / bmp.width);
+        const c = document.createElement("canvas");
+        c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+        c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+        pendingPhoto = c.toDataURL("image/jpeg", 0.8);
+        showPreview();
+      } catch (err) { toast("사진을 읽지 못했어요. 다른 사진을 골라 주세요."); }
+    });
+
+    $("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = $("fTitle").value.trim();
+      if (!title) { toast("제목을 써 주세요."); return; }
+      const link = $("fLink").value.trim();
+      if (link && !/^https?:\/\//i.test(link)) { toast("주소는 https:// 로 시작해야 해요."); return; }
+      while (data.projects.length < current) data.projects.push(null);
+      data.projects[current] = { title, desc: $("fDesc").value.trim(), link, photo: pendingPhoto || "", opacity: Number($("fOpacity").value) };
+      saveDraft(); render(); $("dlg").close();
+      toast("저장했어요. 다 고치면 projects.json 내려받기를 눌러 주세요.");
+    });
+    $("cancelBtn").addEventListener("click", () => $("dlg").close());
+    $("delBtn").addEventListener("click", () => {
+      if (!confirm("이 칸을 비울까요?")) return;
+      data.projects[current] = null;
+      while (data.projects.length && !data.projects[data.projects.length - 1]) data.projects.pop();
+      saveDraft(); render(); $("dlg").close();
+    });
+    function move(dir) {
+      const j = current + dir;
+      if (j < 0 || j >= TOTAL) return;
+      while (data.projects.length <= Math.max(current, j)) data.projects.push(null);
+      [data.projects[current], data.projects[j]] = [data.projects[j], data.projects[current]];
+      while (data.projects.length && !data.projects[data.projects.length - 1]) data.projects.pop();
+      saveDraft(); render(); $("dlg").close(); toast("No. " + String(j + 1).padStart(2, "0") + " 자리로 옮겼어요.");
+    }
+    $("leftBtn").addEventListener("click", () => move(-1));
+    $("rightBtn").addEventListener("click", () => move(1));
+
+    $("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "projects.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast("내려받았어요. GitHub 저장소에 그대로 올려 주세요.");
+    });
+    $("resetBtn").addEventListener("click", () => {
+      if (!confirm("GitHub에 올리지 않은 수정 내용을 지우고 처음 상태로 돌아갈까요?")) return;
+      localStorage.removeItem(DRAFT); editing = false; $("editBtn").click();
+    });
+
+    /* ---------- 어둡게 · 글자 크게 ---------- */
+    function saveSettings() {
+      try { localStorage.setItem("pf-settings", JSON.stringify({ theme: root.classList.contains("dark") ? "dark" : "light", big: root.classList.contains("big") })); } catch (e) {}
+    }
+    function showSettings() {
+      $("themeBtn").textContent = root.classList.contains("dark") ? "밝게" : "어둡게";
+      $("bigBtn").setAttribute("aria-pressed", String(root.classList.contains("big")));
+    }
+    $("themeBtn").addEventListener("click", () => { root.classList.toggle("dark"); saveSettings(); showSettings(); });
+    $("bigBtn").addEventListener("click", () => { root.classList.toggle("big"); saveSettings(); showSettings(); });
+    showSettings();
+
+    load();
+  </script>
+</body>
+</html>
