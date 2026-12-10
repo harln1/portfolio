@@ -10,7 +10,7 @@
     },
     {
       "title": "검 강화하기",
-      "desc": "운에 맡기고 검을 강화하는 브라우저 게임",
+      "desc": "운에 맡기는 검 강화 게임",
       "link": "https://harln1.github.io/sword-game/",
       "photo": "images/sword-game.jpg",
       "opacity": 35
@@ -24,14 +24,14 @@
     },
     {
       "title": "기념일 관심도 관측소",
-      "desc": "위키백과 조회수로 보는 기념일 D-day",
+      "desc": "조회수로 보는 기념일 D-day",
       "link": "https://harln1.github.io/holiday-board/",
       "photo": "images/holiday-board.jpg",
       "opacity": 35
     },
     {
       "title": "명일방주 오퍼레이터 DB",
-      "desc": "Spring Boot · MySQL로 만든 목록과 로그인",
+      "desc": "Spring · MySQL 목록과 로그인",
       "link": "https://app.notion.com/p/42d3aeacca7e8028a5c2d8b3becb55be",
       "photo": "",
       "opacity": 35
