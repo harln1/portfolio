@@ -95,6 +95,7 @@
     .card .no { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: 1rem; color: var(--gold); line-height: 1.2; }
     .card h2 { margin: 0; font-family: "Nanum Myeongjo", serif; font-weight: 800; font-size: 1.12rem; line-height: 1.35; }
     .card .desc { margin: 2px 0 0; font-size: .85rem; color: var(--sub); line-height: 1.5; transition: color .5s; }
+    .card .date { display: block; margin-top: 2px; font-size: .75rem; color: var(--gold); letter-spacing: .03em; }
     .card .open { display: none; margin-top: 4px; font-size: .85rem; letter-spacing: .04em; opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .4s; }
     .card .open::after { content: ""; display: block; height: 1px; width: 0; background: currentColor; transition: width .5s .1s; }
     a.card:hover, a.card:focus-visible { transform: translateY(-8px); box-shadow: var(--shadow-up); border-color: var(--gold); }
@@ -245,6 +246,7 @@
             '<div class="veil"></div>' +
             '<div class="label"><span class="no">' + no + '</span><h2>' + esc(p.title) + '</h2>' +
             (p.desc ? '<p class="desc">' + esc(p.desc) + '</p>' : '') +
+            (p.date ? '<span class="date">' + esc(p.date) + '</span>' : '') +
             '<span class="open">보러 가기</span></div>';
         } else {
           el = document.createElement("div");
@@ -342,7 +344,11 @@
       const link = $("fLink").value.trim();
       if (link && !/^https?:\/\//i.test(link)) { toast("주소는 https:// 로 시작해야 해요."); return; }
       while (data.projects.length < current) data.projects.push(null);
-      data.projects[current] = { title, desc: $("fDesc").value.trim(), link, photo: pendingPhoto || "", opacity: Number($("fOpacity").value) };
+      // 처음 저장하는 날짜를 자동으로 넣고, 고칠 때는 원래 날짜 유지
+      const prev = data.projects[current];
+      const t = new Date();
+      const today = t.getFullYear() + "." + String(t.getMonth() + 1).padStart(2, "0") + "." + String(t.getDate()).padStart(2, "0");
+      data.projects[current] = { title, desc: $("fDesc").value.trim(), link, photo: pendingPhoto || "", opacity: Number($("fOpacity").value), date: (prev && prev.date) || today };
       saveDraft(); render(); $("dlg").close();
       toast("저장했어요. 다 고치면 projects.json 내려받기를 눌러 주세요.");
     });
