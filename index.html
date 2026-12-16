@@ -227,6 +227,13 @@
     function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2600); }
 
     /* ---------- 그리기 ---------- */
+    // 자기소개 카드는 맨 앞, 나머지는 최신 날짜부터
+    function sortProjects() {
+      const list = data.projects.filter(Boolean);
+      const isIntro = (p) => p.title === "자기소개 웹사이트";
+      list.sort((a, b) => (isIntro(b) - isIntro(a)) || (b.date || "").localeCompare(a.date || ""));
+      data.projects = list;
+    }
     function render() {
       const grid = $("grid");
       grid.innerHTML = "";
@@ -349,6 +356,7 @@
       const t = new Date();
       const today = t.getFullYear() + "." + String(t.getMonth() + 1).padStart(2, "0") + "." + String(t.getDate()).padStart(2, "0");
       data.projects[current] = { title, desc: $("fDesc").value.trim(), link, photo: pendingPhoto || "", opacity: Number($("fOpacity").value), date: (prev && prev.date) || today };
+      sortProjects();
       saveDraft(); render(); $("dlg").close();
       toast("저장했어요. 다 고치면 projects.json 내려받기를 눌러 주세요.");
     });
